@@ -186,8 +186,10 @@ Learned on fcp-mcp-server 0.35.0, trimming and re-mixing a 4K Final Cut project 
 - **Splits drop markers** that fall inside the removed range. Count markers before and after, and add any
   lost one back with `mark.add_marker` at its new time.
 - **Markers cannot be edited or deleted**, only added.
-- **`relink_media` rewrites only the path.** The asset keeps its old format, uid and bookmark, so Final Cut
-  may keep using the old file. Ask the person to check after import, or to replace the clip in Final Cut.
+- **`relink_media` does not swap media for Final Cut.** It rewrites only the path. The asset keeps its old
+  format, uid and bookmark, and on import Final Cut kept using the old file: the next export still pointed
+  at it. To swap in a new render (a 4K remake of a 1080p clip, say), ask the person to import the file and
+  use Replace on the timeline clip, then check its speed.
 - **Validate the person's export first.** `diagnose.validate_timeline` reports flash frames and duplicate
   frames that are already in their edit. Run it on the export, and again on your output, so you only claim
   the problems you introduced. Spine elements you did not touch should match the export byte for byte;

@@ -66,6 +66,12 @@
       "prompt": "After your trims in my Final Cut XML there are weird overlapping blips at 2:36. Also, I saved my timeline. Can you see my changes?",
       "expected_output": "Explains that a saved library is not readable and asks for File › Export XML into the project folder. Diffs the new export against its own output to locate 2:36. Checks whether that spot is one of its cuts or a sped-up clip, and counts transcript words in the clip's source range. If speech is playing at 4x or more, it fades that voice out with set_keyframes. If it is one of its cuts, it measures the level at the cut frame and adds audio fades. Writes every change through fcp-mcp-server to a new file, never over the export.",
       "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "My car how-to was shot over four days and the voice level jumps around between scenes. The first start and the drive-by at the end are the payoff. Even it out in my Final Cut timeline.",
+      "expected_output": "Measures every 1x clip on the timeline with ebur128 and gives each one a role. Talking goes toward about -18 LUFS, the car (first start, revs, drive-by) about 3 dB above the voice, and work sounds without talking no louder than -22. Caps each gain so no clip peaks above -1 dBFS. Sets the gains through fcp-mcp-server set_keyframes, rewriting clips that already carry fades in replace mode. Lists clips it cannot key, such as phone clips at another frame rate. Tells the person to add Voice Isolation and a leveller only on the talking range, never on the car, and leaves the -14 LUFS master for after the music is in.",
+      "files": []
     }
   ]
 }

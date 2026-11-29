@@ -176,7 +176,7 @@ node memes/search.mjs fail --risk low
 | `references/pacing-and-cuts.md` | Pacing table by video type with sources; what a cut is for; shot length; J and L cuts; jump cuts; b-roll; trimming pauses in a hands-on how-to; sped-up clips and clone shots; transitions; segmentation |
 | `references/hook-and-retention.md` | How YouTube measures retention; the hook by type; open loops; chapters; end screen and closing |
 | `references/graphics-and-text.md` | When to use a graphic; anchored and never empty; text duration; captions and subtitles; zoom and punch-in; entrances; safe zones; legibility |
-| `references/audio-and-sfx.md` | Target levels; dialogue cleanup; room tone; music, ducking and how-to bed auditions; computing gains; sound effects; mastering |
+| `references/audio-and-sfx.md` | Target levels; dialogue cleanup; room tone; music, ducking and how-to bed auditions; computing gains; levelling a how-to clip by clip; sound effects; mastering |
 | `references/color.md` | Order of work; LUTs as a starting point; matching shots; SDR and HDR delivery |
 | `references/thumbnail-title-description.md` | Thumbnail spec and practices, A/B tests, title, description, hashtags, chapters; how-to title, thumb and upload pack |
 | `references/licenses.md` | Music, SFX and footage sources for a monetized channel; fair use; Content ID |

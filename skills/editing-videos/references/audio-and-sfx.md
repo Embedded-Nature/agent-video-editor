@@ -12,6 +12,7 @@ any tool; how to apply them in a specific one is in `tools.md`. The skill's own 
 - [Music under the voice](#music-under-the-voice)
 - [Auditioning music for a how-to](#auditioning-music-for-a-how-to)
 - [Computing a gain from measured levels](#computing-a-gain-from-measured-levels)
+- [Levelling a hands-on how-to clip by clip](#levelling-a-hands-on-how-to-clip-by-clip)
 - [Sound effects: when to use them and when not to](#sound-effects-when-to-use-them-and-when-not-to)
 - [Mastering for YouTube](#mastering-for-youtube)
 - [Sources](#sources)
@@ -116,6 +117,32 @@ gain = 10 ^ ((voice_lufs - under_voice - sound_lufs) / 20)    capped at 1
 - The library's `catalog.json` stores each file's LUFS, and `node library/search.mjs <term> --voice
   <voice_lufs>` prints the gain for each match, with those three defaults ([`../library/`](../library/)). Its music comes at
   -16 LUFS and its effects and ambience at -22 LUFS.
+
+## Levelling a hands-on how-to clip by clip
+
+Learned on a 16-minute car job shot over four days on a chest camera **[house]**. On that job the voice
+ranged from −33 to −17 LUFS between clips, and the cut jumped in level at every scene.
+
+- **Measure every clip on the timeline, not the source files.** Run `ebur128=peak=true` on each 1x
+  clip's own source range. For clips under 1.5 s, use the median of the longer clips from the same file.
+  Leave sped-up clips out: their sound is muted or covered by music.
+- **Give each clip a role before choosing its target:**
+  - Talking: about −18 LUFS per clip, leaving room for the music and the master limiter.
+  - The car itself, as in a first start, revs or a drive-by: about 3 dB above the voice, so the payoff
+    is the loudest thing in the film.
+  - Work sounds with no talking: never above the voice (at most −22).
+- **Cap the gain so no clip peaks above −1 dBFS** before any limiter. Tool clanks set the peak on many
+  clips, so those come up only 1–3 dB. Close the rest of the gap with a per-clip leveller in the NLE
+  (Final Cut's Loudness enhancement, Premiere's Auto Match plus a compressor), not by pushing into
+  clipping.
+- **Never voice-isolate or denoise the car.** Final Cut's Voice Isolation removes exhaust sound. Apply it
+  only to the talking range, and leave the cold open, the first start and the drive-bys out.
+- **In Final Cut through fcp-mcp-server:**
+  - Set the gain with `set_keyframes` (property `volume`, one keyframe at frame 0).
+  - A clip that already has fade keyframes needs `mode: "replace"`, with every keyframe lifted by the
+    gain and the −60 dB ends left as they are.
+  - Clips at another frame rate, such as phone clips in a 29.97 project, cannot be keyed. List them for
+    the person.
 
 ## Sound effects: when to use them and when not to
 
