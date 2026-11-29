@@ -167,7 +167,7 @@ NLE project); see `audio-and-sfx.md`.
 
 Learned trimming, levelling and cleaning up a 4K Final Cut project **[house]**. Run the Embedded-Nature fork
 at a pinned tag. It is upstream 0.36.1 plus the clip_path tools below, sent upstream as a PR:
-`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.3 fcp-mcp-server`.
+`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.4 fcp-mcp-server`.
 Upstream releases are merged into the fork, so pin a tag, never a branch.
 
 - **Final Cut must export.** Saving only updates the library, which the agent cannot read. After every
@@ -190,12 +190,15 @@ Upstream releases are merged into the fork, so pin a tag, never a branch.
   Final Cut matched the old asset by uid and kept the old file. `replace_media` gives the clip a new asset
   with its own probed format, keeping its timing, speed, fades, markers and connected clips.
 - **LUTs:** use `edit.set_custom_lut` with the `.cube`. It writes Final Cut's Custom LUT effect the way
-  Final Cut does. The LUT param is Motion's encoding of an archived `"<md5>:<name>"`: an 8-byte length,
-  `*`, a binary plist, then base64 over `*-0-9A-Za-z`.
-  - Final Cut looks the LUT up by that MD5 in its own sandboxed store. Never touch that store; it is
-    another app's data.
-  - A LUT Final Cut has never loaded shows as missing until the person chooses it once in any clip.
-    Every clip with the same id then resolves.
+  Final Cut does: the LUT param is Motion's encoding of an archived `"<id>:<name>"`.
+  - **The id is Final Cut's own, not the file's MD5.** On Final Cut 12, a file whose MD5 is `97f8b346…` was
+    registered as `c8adacad…`.
+  - The first time, the tool writes a placeholder and every clip shows "Offline". The person chooses the
+    `.cube` once in any one clip and exports. Run the tool again on that export: it reuses the id Final Cut
+    wrote, and every clip resolves.
+  - Final Cut keeps that LUT for good. Later imports with the same name resolve, so keep LUT files and names
+    stable, and make new looks as new names.
+  - Never touch Final Cut's LUT store: it is another app's sandboxed data.
 - **Other effects with encoded settings:** use `edit.copy_filters`. Have the person apply the effect once
   in Final Cut and export, then copy that exact element onto the other clips.
 - **Markers:** fix wording with `mark.edit_markers`, matching the marker's exact text. Splits drop the
