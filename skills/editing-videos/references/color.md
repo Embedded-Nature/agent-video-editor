@@ -38,6 +38,36 @@ not the screen.
 - Screen recordings and graphics need no grade: leave them untouched so text stays crisp and colors
   match the brand.
 
+## Building a channel LUT from the owner's photos
+
+Learned grading a 4K car how-to shot on an action camera plus two iPhones **[house]**.
+
+- **Measure, don't eyeball.** Take one frame from the middle of every clip on the timeline, not from the
+  source files. Per camera, measure in L*a*b*:
+  - black (p1 L*), mid (p50) and top end (p99);
+  - the percentage of clipped pixels;
+  - the median a*/b* of near-grey mid-tone pixels: that is the camera's cast.
+- **Use the owner's graded photos as the target.** Measure them the same way. On that job they read: greys
+  a* ~0 / b* −2 (neutral to slightly cool), p99 83–91, blacks 2–3. Each camera's LUT goes from its own
+  numbers to those.
+- **One LUT per camera, built in three steps:**
+  1. White balance as channel gains in linear light, so both cameras land on the same grey.
+  2. A tone curve on luma (hue kept) with a soft shoulder.
+  3. Saturation in the mids only.
+  Check the result by applying the `.cube` to every frame with ffmpeg `lut3d` and measuring again.
+- **The white-balance gains raise the top end.** On that job, the first shoulder left p99 higher than
+  before. Lower the knee until p99 lands in the target range. Ship a "bright" variant alongside: the matched
+  look can read dim next to typical YouTube footage.
+- **Keep scene exposure.** Under-car shots are dark because they are under a car. A camera LUT fixes the
+  camera, not the scene; a shot that needs light gets a per-clip nudge.
+- **Check every source's tags before grading:**
+  - An HLG iPhone clip in a Rec. 709 timeline must be tone-mapped by the NLE before its LUT goes on. An
+    ffmpeg build without `zscale` cannot measure it; say so.
+  - An agent render without color tags makes the NLE guess. Tag it with a metadata-only remux:
+    `-c copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +write_colr`.
+- **Look at the frames while grading,** not only the numbers. On that job the review caught a readable
+  plate that no metric would flag.
+
 ## Delivery
 
 - **SDR for YouTube is BT.709** **[YT-encoding, official]**. Export with the color space tagged so players do

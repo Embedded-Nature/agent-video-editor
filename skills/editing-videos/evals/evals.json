@@ -72,6 +72,12 @@
       "prompt": "My car how-to was shot over four days and the voice level jumps around between scenes. The first start and the drive-by at the end are the payoff. Even it out in my Final Cut timeline.",
       "expected_output": "Measures every 1x clip on the timeline with ebur128 and gives each one a role. Talking goes toward about -18 LUFS, the car (first start, revs, drive-by) about 3 dB above the voice, and work sounds without talking no louder than -22. Caps each gain so no clip peaks above -1 dBFS. Sets the gains through fcp-mcp-server set_keyframes, rewriting clips that already carry fades in replace mode. Lists clips it cannot key, such as phone clips at another frame rate. Tells the person to add Voice Isolation and a leveller only on the talking range, never on the car, and leaves the -14 LUFS master for after the music is in.",
       "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "My car video mixes an action cam with a couple of iPhone clips (one is HDR). My photos of the car are already graded the way I like. Make me a LUT so the video matches.",
+      "expected_output": "Pulls a frame from every clip on the timeline and measures black, mid and top end, clipping, and the grey cast (a*/b* of near-neutral mid-tones) per camera. Measures the owner's photos the same way as the target. Builds one .cube per camera: white balance in linear light, a luma tone curve with a soft shoulder, saturation in the mids only. Applies each LUT to the frames with ffmpeg lut3d and re-measures until the cast and the top end match the photos, and offers a brighter variant. Leaves dark scenes dark. Says the HLG clip must be tone-mapped by the NLE first, tags untagged renders as Rec. 709, and shows before/after stills.",
+      "files": []
     }
   ]
 }
