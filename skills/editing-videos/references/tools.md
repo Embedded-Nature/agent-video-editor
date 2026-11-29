@@ -167,7 +167,7 @@ NLE project); see `audio-and-sfx.md`.
 
 Learned trimming, levelling and cleaning up a 4K Final Cut project **[house]**. Run the Embedded-Nature fork
 at a pinned tag. It is upstream 0.36.1 plus the clip_path tools below, sent upstream as a PR:
-`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.2 fcp-mcp-server`.
+`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.3 fcp-mcp-server`.
 Upstream releases are merged into the fork, so pin a tag, never a branch.
 
 - **Final Cut must export.** Saving only updates the library, which the agent cannot read. After every
@@ -189,10 +189,15 @@ Upstream releases are merged into the fork, so pin a tag, never a branch.
 - **Swap media with `edit.replace_media`, never `relink_media`.** Relinking rewrites only the path, and
   Final Cut matched the old asset by uid and kept the old file. `replace_media` gives the clip a new asset
   with its own probed format, keeping its timing, speed, fades, markers and connected clips.
-- **LUTs and other encoded effects:** copy them with `edit.copy_filters`, never write them by hand.
-  Final Cut stores a Custom LUT's chosen file as a Motion-encoded reference inside the effect's `LUT`
-  param, so a hand-written one imports as "Missing Custom LUT". Ask the person to apply the LUT once per
-  camera in Final Cut and export. Then copy that exact element onto every clip from the same camera.
+- **LUTs:** use `edit.set_custom_lut` with the `.cube`. It writes Final Cut's Custom LUT effect the way
+  Final Cut does. The LUT param is Motion's encoding of an archived `"<md5>:<name>"`: an 8-byte length,
+  `*`, a binary plist, then base64 over `*-0-9A-Za-z`.
+  - Final Cut looks the LUT up by that MD5 in its own sandboxed store. Never touch that store; it is
+    another app's data.
+  - A LUT Final Cut has never loaded shows as missing until the person chooses it once in any clip.
+    Every clip with the same id then resolves.
+- **Other effects with encoded settings:** use `edit.copy_filters`. Have the person apply the effect once
+  in Final Cut and export, then copy that exact element onto the other clips.
 - **Markers:** fix wording with `mark.edit_markers`, matching the marker's exact text. Splits drop the
   markers inside a removed range, so count markers before and after, and add lost ones back with
   `mark.add_marker`.
