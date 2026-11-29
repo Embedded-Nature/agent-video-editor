@@ -165,35 +165,39 @@ NLE project); see `audio-and-sfx.md`.
 
 ## fcp-mcp-server in practice
 
-Learned on fcp-mcp-server 0.35.0, trimming and re-mixing a 4K Final Cut project **[house]**.
+Learned trimming, levelling and cleaning up a 4K Final Cut project **[house]**. Run the Embedded-Nature fork
+at a pinned tag. It is upstream 0.36.1 plus the clip_path tools below, sent upstream as a PR:
+`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.1 fcp-mcp-server`.
+Upstream releases are merged into the fork, so pin a tag, never a branch.
 
 - **Final Cut must export.** Saving only updates the library, which the agent cannot read. After every
   round in Final Cut, the person exports XML (File › Export XML…) into the project folder. New versions of
-  Final Cut write a `.fcpxmld` bundle, and the timeline is its `Info.fcpxml`. The server reads FCPXML 1.14.
+  Final Cut write a `.fcpxmld` bundle, and the timeline is its `Info.fcpxml`.
 - **Work on a copy.** Copy `Info.fcpxml` into a work folder. Each server call writes a new numbered file
   there: outputs must be new paths under the input's folder. Copy the last one out under a new name, and
   never overwrite the person's export.
-- **Repeated clip names.** Final Cut gives every piece of a bladed clip the same name.
-  - `split_clip` and `trim_clip` take the **last** spine clip with that name.
-  - `delete_clips` takes the **first**.
-  - So split, then delete, removes the wrong piece. To take a range out of a clip with a unique name, split
-    at the cut-out frame, then `trim_clip` with `trim_start` set to the cut-in source time and ripple on.
-    Work earliest cut first, so the piece to cut is always the last one.
-  - A clip whose name appears more than once cannot be targeted this way. Skip it and say so.
-- **`set_keyframes` takes a `clip_path`** (`.../spine[1]/asset-clip[N]`, counting asset-clips only), so it
-  works on repeated names. Use it for volume fades and for muting the voice in sped-up clips. Volume values
-  are in dB.
-- **Splits drop markers** that fall inside the removed range. Count markers before and after, and add any
-  lost one back with `mark.add_marker` at its new time.
-- **Markers cannot be edited or deleted**, only added.
-- **`relink_media` does not swap media for Final Cut.** It rewrites only the path. The asset keeps its old
-  format, uid and bookmark, and on import Final Cut kept using the old file: the next export still pointed
-  at it. To swap in a new render (a 4K remake of a 1080p clip, say), ask the person to import the file and
-  use Replace on the timeline clip, then check its speed.
+- **Address clips by `clip_path`, not by name.** Final Cut gives every bladed piece the same name. A name
+  reaches only the last piece (`split_clip`, `trim_clip`) or the first (`delete_clips`).
+  - `inspect.list_keyframes` prints each clip's exact path. Split, trim, delete, `set_keyframes`,
+    `set_audio_enhancements` and `replace_media` all take it.
+  - Resolve every path before a batch: deleting a clip shifts the `[n]` of later siblings.
+- **The dialogue chain goes in the XML:** use `edit.set_audio_enhancements` (Voice Isolation, Loudness, Noise
+  and Hum Removal, EQ preset). Final Cut stores these in an `<audio-channel-source>` per clip, amounts as
+  fractions (0.35 is 35%).
+  - Apply them to the talking clips only, never the car.
+  - Mirror the settings the person used on earlier videos; they are in their old exports.
+- **Swap media with `edit.replace_media`, never `relink_media`.** Relinking rewrites only the path, and
+  Final Cut matched the old asset by uid and kept the old file. `replace_media` gives the clip a new asset
+  with its own probed format, keeping its timing, speed, fades, markers and connected clips.
+- **Markers:** fix wording with `mark.edit_markers`, matching the marker's exact text. Splits drop the
+  markers inside a removed range, so count markers before and after, and add lost ones back with
+  `mark.add_marker`.
 - **Validate the person's export first.** `diagnose.validate_timeline` reports flash frames and duplicate
-  frames that are already in their edit. Run it on the export, and again on your output, so you only claim
+  frames that are already in their edit. Run it on the export and again on your output, so you only claim
   the problems you introduced. Spine elements you did not touch should match the export byte for byte;
   diff them to prove it.
+- **Final Cut's own fades:** its exports write audio fades as `<fadeIn>`/`<fadeOut>` inside `adjust-volume`.
+  Prefer them to keyframed fades when the tool offers them.
 
 ## Sources
 
