@@ -48,6 +48,8 @@ the whole video; for a graphic, every 0.5 s from when it enters until it leaves.
 - [ ] Sound effects confirm something on screen, sit under the voice, do not cover a key word, and do not
   repeat more than 3 times in a row.
 - [ ] No clicks, pops, echo from open mics or audible edits.
+- [ ] Every audio cut has a short fade, and no sped-up clip (4x or more) carries speech: count the transcript
+  words in its source range.
 
 ## 4. Before publishing (only with the person's approval)
 

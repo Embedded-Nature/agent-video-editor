@@ -14,6 +14,7 @@ the tool wins on mechanics (file formats, APIs, rendering) and this skill wins o
 - [HyperFrames](#hyperframes)
 - [The same rule in each tool](#the-same-rule-in-each-tool)
 - [Delivery and cleanup](#delivery-and-cleanup)
+- [fcp-mcp-server in practice](#fcp-mcp-server-in-practice)
 - [Sources](#sources)
 
 ## Which route fits
@@ -161,6 +162,36 @@ NLE project); see `audio-and-sfx.md`.
 - **Cleanup.** Agent renders and segment encodes can be trashed after publish. Never trash `Movies/exports`,
   camera masters, or a sequence that is not finished. On the job that set this, the exhaust cut was deleted
   with the finished oil and filter renders and had to be restored.
+
+## fcp-mcp-server in practice
+
+Learned on fcp-mcp-server 0.35.0, trimming and re-mixing a 4K Final Cut project **[house]**.
+
+- **Final Cut must export.** Saving only updates the library, which the agent cannot read. After every
+  round in Final Cut, the person exports XML (File › Export XML…) into the project folder. New versions of
+  Final Cut write a `.fcpxmld` bundle, and the timeline is its `Info.fcpxml`. The server reads FCPXML 1.14.
+- **Work on a copy.** Copy `Info.fcpxml` into a work folder. Each server call writes a new numbered file
+  there: outputs must be new paths under the input's folder. Copy the last one out under a new name, and
+  never overwrite the person's export.
+- **Repeated clip names.** Final Cut gives every piece of a bladed clip the same name.
+  - `split_clip` and `trim_clip` take the **last** spine clip with that name.
+  - `delete_clips` takes the **first**.
+  - So split, then delete, removes the wrong piece. To take a range out of a clip with a unique name, split
+    at the cut-out frame, then `trim_clip` with `trim_start` set to the cut-in source time and ripple on.
+    Work earliest cut first, so the piece to cut is always the last one.
+  - A clip whose name appears more than once cannot be targeted this way. Skip it and say so.
+- **`set_keyframes` takes a `clip_path`** (`.../spine[1]/asset-clip[N]`, counting asset-clips only), so it
+  works on repeated names. Use it for volume fades and for muting the voice in sped-up clips. Volume values
+  are in dB.
+- **Splits drop markers** that fall inside the removed range. Count markers before and after, and add any
+  lost one back with `mark.add_marker` at its new time.
+- **Markers cannot be edited or deleted**, only added.
+- **`relink_media` rewrites only the path.** The asset keeps its old format, uid and bookmark, so Final Cut
+  may keep using the old file. Ask the person to check after import, or to replace the clip in Final Cut.
+- **Validate the person's export first.** `diagnose.validate_timeline` reports flash frames and duplicate
+  frames that are already in their edit. Run it on the export, and again on your output, so you only claim
+  the problems you introduced. Spine elements you did not touch should match the export byte for byte;
+  diff them to prove it.
 
 ## Sources
 

@@ -54,6 +54,18 @@
       "prompt": "In my HyperFrames tutorial I want an arrow pointing at the Save button, the \"this is fine\" dog when the import fails, and a whoosh and a room tone underneath. My voice is at -17 LUFS. What do I use and how loud?",
       "expected_output": "Takes the arrow from graphics/ (node graphics/search.mjs arrow), copies the snippet into the composition and calls its gfx function with at anchored to the word that names the button. For the meme, reads memes/README.md and the catalog entry: does not use the original image, recreates the joke with its own graphics or licenses the original, and states its Content ID risk. Finds the whoosh and the room tone with node library/search.mjs --voice -17, which puts effects 15 dB under the voice and ambience 30 dB under it, places the whoosh 2-4 frames before the visual change, and copies both files into the project.",
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "My 16-minute car how-to is shot on a chest camera and I talk while I work. Remove the awkward silences, but lightly: no awkward cuts, and I don't want it to look out of sync where I'm pointing at things.",
+      "expected_output": "Treats transcript gaps of 1 s or more only as candidates. Skips pauses where the host shows or points at a part (deictic words like this, here, like that, or hand movement in frame), and pauses where the camera moves. For each remaining one, picks the steadiest frame inside a window that keeps a breath, checks the audio level at the cut frame against the room tone, and adds 3-frame audio fades. Shows a frame strip and a before/after preview of each cut before applying anything. Never moves pointing lines off their picture. Proposes a small total, around 10 s on 16 minutes.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "After your trims in my Final Cut XML there are weird overlapping blips at 2:36. Also, I saved my timeline. Can you see my changes?",
+      "expected_output": "Explains that a saved library is not readable and asks for File › Export XML into the project folder. Diffs the new export against its own output to locate 2:36. Checks whether that spot is one of its cuts or a sped-up clip, and counts transcript words in the clip's source range. If speech is playing at 4x or more, it fades that voice out with set_keyframes. If it is one of its cuts, it measures the level at the cut frame and adds audio fades. Writes every change through fcp-mcp-server to a new file, never over the export.",
+      "files": []
     }
   ]
 }
