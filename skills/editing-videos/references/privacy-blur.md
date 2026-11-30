@@ -14,6 +14,13 @@ Vision; the blurred files went back into Final Cut as media replacements.
 - **Loose targets can be loose.** A sign on a building in a fast pan is fine with a wider pad and the union
   of every tracker's box for that frame. Ask the person which targets need the tight fit.
 
+- **A long banner in a pan needs a window, not a frame.** On a phone-number banner the reader caught a
+  different part of the number each frame, or none, so a per-frame box left digits beside the blur and
+  dropped out for whole stretches; the person found three of them by eye after the check passed. Blur the
+  union of every sighting within about 0.4 s for the width, widened about a third on each side, with the
+  height and centre line taken from the median sighting: a plain union picked up one bad tall box and
+  covered half the frame, car included. Capping the height cut real sightings off; don't.
+
 ## Finding every frame
 
 - **Readers miss far and small text.** Neither Vision's text reader nor its detector found a plate a few
