@@ -62,3 +62,7 @@ Vision; the blurred files went back into Final Cut as media replacements.
 - Render blurred clips at the source's size, frame count, frame rate and colour tags (HLG stays HLG), with
   the audio copied, so the NLE accepts them as drop-in replacements. Swap them in with media replace, not
   relink (see `tools.md`).
+- **A new blur version needs a new file, not a copy.** Final Cut knows media by file name, size and creation
+  date, not by path. A byte-identical copy in a new folder was refused on import ("cannot be imported again
+  with a different unique identifier"). Point the new version at the asset the library already has, or render a
+  genuinely new file.
