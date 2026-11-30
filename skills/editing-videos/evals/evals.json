@@ -84,6 +84,12 @@
       "prompt": "Score my 16-minute car how-to. I talk most of the time, there are short sped-up sections, and the first start and the drive-bys at the end should have no music.",
       "expected_output": "Maps every clip to talk, work, drive, logo or car from the timeline and transcript. Renders continuous stems (an always-on bed, groove, lift) on one bar grid with the downbeat on the logo, and rides their gains to the map with short ramps. Sets levels per state, measured with ebur128: talk about -36 LUFS (about 18 dB under a -18 voice), work about -28, drive about -17, car silent. Puts risers into drive cuts and a tension riser before the first start, then a hard stop. Rotates the progression per chapter. Places the score as one connected Music clip under the whole timeline and checks it starts at 0:00 and runs the project's full length.",
       "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Blur my licence plate and a phone number on a building in my car video. It's an automotive channel, so don't hide the car.",
+      "expected_output": "Agrees the must-blur list, then scans every used clip with a text reader at source resolution and also reviews the clips by eye, hand-seeding far or small plates the reader misses and following them by template match. Fits the plate blur closely (pad about a quarter of the plate height, small outward feather from the unclipped box) and lets the phone-number blur be looser. Follows each target out of the frame edge until under about 12% is visible. Checks every frame of the render against the source, in step, for both readable text and kept edge detail (over about 8% of the source's), loops until clean, shows a before/after sheet, and swaps the clips in at the source's size, frame count and colour tags with media replace.",
+      "files": []
     }
   ]
 }

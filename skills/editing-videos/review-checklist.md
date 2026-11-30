@@ -37,7 +37,8 @@ the whole video; for a graphic, every 0.5 s from when it enters until it leaves.
   skin; checked on a phone screen as well.
 - [ ] **B-roll and footage**: each insert illustrates the phrase under it; all of it licensed.
 - [ ] **Privacy**: no personal data that should not be there (addresses, documents, notifications,
-  bystanders who should be blurred).
+  bystanders who should be blurred). Blurs are fitted to the target, follow it out of frame, and pass a
+  check on every frame (`references/privacy-blur.md`).
 - [ ] **Last 5–20 s** of a YouTube video: free space for the end screen.
 
 ## 3. By ear (with headphones)

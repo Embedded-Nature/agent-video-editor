@@ -51,6 +51,7 @@ work.
 | 5 | **Graphics and text** | Graphics only where they explain; text anchored to speech; captions | `references/graphics-and-text.md`, `graphics/`, `memes/` |
 | 6 | **Audio** | Clean the dialogue, room tone, music under the voice, sound effects, then the master | `references/audio-and-sfx.md`, `library/` |
 | 7 | **Color** | Exposure, white balance, matching shots; a look only after | `references/color.md` |
+| `references/privacy-blur.md` | Blurring plates, signs and phone numbers: what and how tight, finding far and edge-cut text, outward feather, a per-frame detail check, drop-in replacements |
 | 8 | **Review** | The recipe's checklist, then the core checklist, with frames and headphones | `review-checklist.md` |
 | 9 | **Export** | Only with the person's approval: format, loudness master, check the file | `references/audio-and-sfx.md`, `references/tools.md` |
 | 10 | **Publishing** | Title, thumbnail, description, chapters, captions, credits | `references/thumbnail-title-description.md`, `references/licenses.md` |
