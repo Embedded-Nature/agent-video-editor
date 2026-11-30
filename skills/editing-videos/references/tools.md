@@ -167,12 +167,15 @@ NLE project); see `audio-and-sfx.md`.
 
 Learned trimming, levelling and cleaning up a 4K Final Cut project **[house]**. Run the Embedded-Nature fork
 at a pinned tag. It is upstream 0.36.1 plus the clip_path tools below, sent upstream as a PR:
-`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.6 fcp-mcp-server`.
+`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.7 fcp-mcp-server`.
 Upstream releases are merged into the fork, so pin a tag, never a branch.
 
 - **Final Cut must export.** Saving only updates the library, which the agent cannot read. After every
   round in Final Cut, the person exports XML (File › Export XML…) into the project folder. New versions of
   Final Cut write a `.fcpxmld` bundle, and the timeline is its `Info.fcpxml`.
+- **Name every version you hand back.** Final Cut matches an imported project by its uid, so an edited
+  export that keeps the old name and uid imports looking like the old version. Finish each build with
+  `edit.set_project_name` (new name, fresh uid), e.g. "… Q" for version q.
 - **Work on a copy.** Copy `Info.fcpxml` into a work folder. Each server call writes a new numbered file
   there: outputs must be new paths under the input's folder. Copy the last one out under a new name, and
   never overwrite the person's export.
