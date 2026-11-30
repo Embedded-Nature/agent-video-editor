@@ -14,12 +14,13 @@ Vision; the blurred files went back into Final Cut as media replacements.
 - **Loose targets can be loose.** A sign on a building in a fast pan is fine with a wider pad and the union
   of every tracker's box for that frame. Ask the person which targets need the tight fit.
 
-- **A long banner in a pan needs a window, not a frame.** On a phone-number banner the reader caught a
-  different part of the number each frame, or none, so a per-frame box left digits beside the blur and
-  dropped out for whole stretches; the person found three of them by eye after the check passed. Blur the
-  union of every sighting within about 0.4 s for the width, widened about a third on each side, with the
-  height and centre line taken from the median sighting: a plain union picked up one bad tall box and
-  covered half the frame, car included. Capping the height cut real sightings off; don't.
+- **A long banner in a pan: follow the whole number, frame by frame.** The reader caught a different part
+  of a phone-number banner each frame, or none behind trees, and its tracker drifted into tall boxes, so a
+  per-frame box left digits beside it. A half-second union of sightings covered the digits but blocked half
+  the frame and the car, and the person rejected it. What worked: seed the full number from the frames
+  where the reader got all of it, follow it with template matching (scale on, matching on the part still
+  in frame as it leaves), use only those boxes where they exist, and run a box near the left or right edge
+  out to the edge.
 
 ## Finding every frame
 
