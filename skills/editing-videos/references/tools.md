@@ -167,7 +167,7 @@ NLE project); see `audio-and-sfx.md`.
 
 Learned trimming, levelling and cleaning up a 4K Final Cut project **[house]**. Run the Embedded-Nature fork
 at a pinned tag. It is upstream 0.36.1 plus the clip_path tools below, sent upstream as a PR:
-`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.7 fcp-mcp-server`.
+`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.9 fcp-mcp-server`.
 Upstream releases are merged into the fork, so pin a tag, never a branch.
 
 - **Final Cut must export.** Saving only updates the library, which the agent cannot read. After every
@@ -205,6 +205,13 @@ Upstream releases are merged into the fork, so pin a tag, never a branch.
   clip of a graded Final Cut timeline (a static LUT, chapter markers, Final Cut's two-point smooth2 maps, odd
   source timebases). Keyframes are whole frames; `ripple: false` keeps the length, so solve the hold speed
   for the source the clip must cover.
+- **A ramp map must look like Final Cut's own.** A map covering only the visible clip, on mixed fine
+  timebases, froze Final Cut 12.3 when the clip was clicked: its audio retiming reads past the clip's ends
+  and sampled the curve there without end. en.9 writes the map from media start to media end on Final
+  Cut's 1/120000 s tick. Ship a no-ramp fallback with the first ramped version.
+- **When Final Cut freezes, read its hang report** before guessing: `/Library/Logs/DiagnosticReports/Final
+  Cut Pro_*.hang` is readable and names the stuck call (there, `OZSpline::sampleSplineSegments` under
+  `FFRetimingAudioEffect`).
 - **J and L cuts:** `edit.set_split_edit` with `audio_lead` / `audio_lag` in frames, written as Final Cut's
   `audioStart` / `audioDuration`. It needs source handles and refuses retimed clips.
 - **Roll a cut** with two `trim_clip` calls, ripple on: the outgoing clip's `trim_end` and the incoming
