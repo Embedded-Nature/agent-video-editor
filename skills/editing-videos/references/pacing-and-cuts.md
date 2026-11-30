@@ -20,6 +20,7 @@ is shown, without averaging. Source types:
 - [Trimming pauses in a hands-on how-to](#trimming-pauses-in-a-hands-on-how-to)
 - [Sped-up clips and clone shots](#sped-up-clips-and-clone-shots)
 - [Transitions](#transitions)
+- [Transitions in a hands-on how-to, tech-review style](#transitions-in-a-hands-on-how-to-tech-review-style)
 - [Length and segmentation](#length-and-segmentation)
 - [Sources](#sources)
 
@@ -152,6 +153,33 @@ working, and the camera moves with them. A pause there is not dead air the way i
   **[Material Design, official, for interfaces]**. In video, text has to be seen entering, so the core uses
   0.3–0.6 s (`graphics-and-text.md`).
 - Flashy transitions (spins, glitches) on every cut age a video fast. Keep them for a deliberate style.
+
+## Transitions in a hands-on how-to, tech-review style
+
+Learned finishing a 16-minute car how-to whose owner wanted a crisp tech-review look rather than the
+textbook dissolves above **[house]**. Ask which look the channel wants before proposing transitions: on
+that job "dissolve for a new day, fade to black at the end" was rejected outright.
+
+- **No dissolves, no fades to black, no preset transitions.** Hard cuts on action and on the beat. The film
+  ends on a cut.
+- **Don't fake camera moves on handheld footage.** A synthetic whip pan or push-in reads cheap next to the
+  motion-control moves that style borrows from. Let speed, sound and real parts do that work:
+  - **Speed ramps where a sped stretch runs on from 1x footage of the same take** (source-contiguous on
+    both sides). Ease about 0.4 s from 1x up to speed and back down, and solve the hold speed so the clip
+    keeps its length and ends on the next clip's first source frame: every later cut and the score stay
+    put. A sped clip that cuts to different footage stays a hard cut.
+  - **Sound-led cuts (J-cuts) on a change of day or place:** the next scene's room sound about 8 frames
+    before its picture. It needs media before the in-point; a clip that starts on its file's first frame
+    has none, so drop it there.
+  - **Part reveals and match cuts** where the footage has them (the old part, then the new one in the same
+    place).
+  - **Big moments stay hard cuts on the sound:** a first start lands on the engine.
+- **A day change is told by the opening shot,** a wide of the space, plus a small label in graphics. Check
+  each one opens on a clear establishing shot before adding anything.
+- **Cuts under music land on its beats.** Measure each cut against the score's grid (origin plus BPM) and
+  roll it to the nearest beat: trim the outgoing clip's end and the incoming clip's start by the same
+  frames, so nothing later moves. Leave the cut the score itself is timed to. On that job the drive-by
+  cuts were up to 6 frames off; after rolling, all were within half a frame.
 
 ## Length and segmentation
 

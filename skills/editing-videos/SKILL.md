@@ -174,7 +174,7 @@ node memes/search.mjs fail --risk low
 
 | File | What it covers |
 |---|---|
-| `references/pacing-and-cuts.md` | Pacing table by video type with sources; what a cut is for; shot length; J and L cuts; jump cuts; b-roll; trimming pauses in a hands-on how-to; sped-up clips and clone shots; transitions; segmentation |
+| `references/pacing-and-cuts.md` | Pacing table by video type with sources; what a cut is for; shot length; J and L cuts; jump cuts; b-roll; trimming pauses in a hands-on how-to; sped-up clips and clone shots; transitions; tech-review transitions for a how-to (ramps, J-cuts, beats); segmentation |
 | `references/hook-and-retention.md` | How YouTube measures retention; the hook by type; open loops; chapters; end screen and closing |
 | `references/graphics-and-text.md` | When to use a graphic; anchored and never empty; text duration; captions and subtitles; zoom and punch-in; entrances; safe zones; legibility |
 | `references/audio-and-sfx.md` | Target levels; dialogue cleanup; room tone; music, ducking and how-to bed auditions; computing gains; levelling a how-to clip by clip; scoring a long how-to to the picture; sound effects; mastering |

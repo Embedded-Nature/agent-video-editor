@@ -90,6 +90,12 @@
       "prompt": "Blur my licence plate and a phone number on a building in my car video. It's an automotive channel, so don't hide the car.",
       "expected_output": "Agrees the must-blur list, then scans every used clip with a text reader at source resolution and also reviews the clips by eye, hand-seeding far or small plates the reader misses and following them by template match. Fits the plate blur closely (pad about a quarter of the plate height, small outward feather from the unclipped box) and lets the phone-number blur be looser. Follows each target out of the frame edge until under about 12% is visible. Checks every frame of the render against the source, in step, for both readable text and kept edge detail (over about 8% of the source's), loops until clean, shows a before/after sheet, and swaps the clips in at the source's size, frame count and colour tags with media replace.",
       "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Add transitions to my car how-to. I want it to feel like MKBHD meets automotive, not a wedding video.",
+      "expected_output": "Proposes no dissolves, fades to black or preset transitions, and no synthetic whip pans on handheld footage. Keeps hard cuts on action, finds sped stretches that continue the same take at 1x on both sides and ramps them (about 0.4 s eases, hold speed solved so the length and later cuts stay put), adds short J-cuts of the next scene's room sound at day or place changes where the source has handles, keeps big moments such as a first start as hard cuts on the sound, checks day changes open on an establishing shot, and rolls cuts under music onto the score's beats without moving the cut the score is timed to. Shows the list for approval before building.",
+      "files": []
     }
   ]
 }
