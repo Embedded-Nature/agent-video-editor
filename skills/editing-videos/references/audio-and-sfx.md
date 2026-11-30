@@ -13,6 +13,7 @@ any tool; how to apply them in a specific one is in `tools.md`. The skill's own 
 - [Auditioning music for a how-to](#auditioning-music-for-a-how-to)
 - [Computing a gain from measured levels](#computing-a-gain-from-measured-levels)
 - [Levelling a hands-on how-to clip by clip](#levelling-a-hands-on-how-to-clip-by-clip)
+- [Scoring a long how-to to the picture](#scoring-a-long-how-to-to-the-picture)
 - [Sound effects: when to use them and when not to](#sound-effects-when-to-use-them-and-when-not-to)
 - [Mastering for YouTube](#mastering-for-youtube)
 - [Sources](#sources)
@@ -143,6 +144,46 @@ ranged from −33 to −17 LUFS between clips, and the cut jumped in level at ev
     gain and the −60 dB ends left as they are.
   - Clips at another frame rate, such as phone clips in a 29.97 project, cannot be keyed. List them for
     the person.
+
+## Scoring a long how-to to the picture
+
+Learned scoring a 16-minute car job: 13 minutes of talking, 85 s of sped-up work, and the car itself as the
+payoff **[house]**.
+
+- **Map the picture first.** Give every clip on the timeline one kind:
+  - talk (a 1x clip with 3 or more transcript words);
+  - work (1x, no talking);
+  - drive (sped-up, the montage moments);
+  - logo;
+  - car (start-ups, revs, drive-bys).
+- **Render continuous stems and ride them; don't switch arrangements bar by bar.** The drive moments are
+  4–11 s bursts, so bar-by-bar layer changes sound choppy. One bar grid runs the whole length:
+  - a **bed** stem (pad, arp, bells) that is always on;
+  - a **groove** stem (kick, hats, bass);
+  - a **lift** stem (lead, open hats).
+  Each stem's gain follows the map with short ramps: about 0.6 s on the bed, 0.35 s on groove and lift.
+- **Levels per state, measured on the finished file:**
+
+  | State | Level (LUFS) | Notes |
+  |---|---|---|
+  | Talk | about −36 | Roughly 18 dB under a −18 voice |
+  | Work | about −28 | |
+  | Drive | about −17 | |
+  | Logo hit | about −16 | |
+  | Car | 0 | True silence: the gate's ramp is 6 ms, so there is no click |
+
+  Measure each state with `ebur128`. Bake these levels into the score so the clip sits at 0 dB in the NLE.
+- **Write to the cuts:**
+  - Align the grid so a downbeat lands on the logo.
+  - Put a short riser into each drive section and a sub hit on its cut.
+  - Put a tension riser under the line before the payoff, then a hard stop as the engine fires.
+  - Let the last chord ring a couple of seconds into the drive-bys rather than chopping it.
+- **Change the chord progression and arp pattern at each chapter** (from the chapter markers), so 16
+  minutes never reads as one loop.
+- **Place it as one connected clip under the whole timeline,** role Music, on its own lane. With
+  fcp-mcp-server, use `add_audio` without a parent: a music bed. Check where it landed: before the fork's
+  v0.36.1-en.5 fix, a file with a compound clip got the bed attached 14 minutes in and cut to the
+  compound's length.
 
 ## Sound effects: when to use them and when not to
 

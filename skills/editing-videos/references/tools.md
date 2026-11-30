@@ -167,7 +167,7 @@ NLE project); see `audio-and-sfx.md`.
 
 Learned trimming, levelling and cleaning up a 4K Final Cut project **[house]**. Run the Embedded-Nature fork
 at a pinned tag. It is upstream 0.36.1 plus the clip_path tools below, sent upstream as a PR:
-`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.4 fcp-mcp-server`.
+`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.5 fcp-mcp-server`.
 Upstream releases are merged into the fork, so pin a tag, never a branch.
 
 - **Final Cut must export.** Saving only updates the library, which the agent cannot read. After every
