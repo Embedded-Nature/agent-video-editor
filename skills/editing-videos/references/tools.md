@@ -229,6 +229,13 @@ Upstream releases are merged into the fork, so pin a tag, never a branch.
 - **Final Cut's own fades:** its exports write audio fades as `<fadeIn>`/`<fadeOut>` inside `adjust-volume`.
   Prefer them to keyframed fades when the tool offers them.
 
+- **Swapping a clip back to media the library already holds: reuse the library's uid.** `replace_media` gives
+  the asset a new uid, and Final Cut refuses a file it already knows under another one ("cannot be imported again
+  with a different unique identifier"). Take the uid from an earlier version that used the file and set it on the
+  new asset.
+- **Tiling stills from a ProRes render with ffmpeg:** they decode as 16-bit RGB while camera files decode as 8-bit,
+  and a mixed image sequence stops after the first frame. Add `format=rgb24` to each extraction.
+
 ## Sources
 
 - **[Remotion]**: Remotion docs, `<Audio>` and `<OffthreadVideo>` (`trimBefore`, `durationInFrames`, `volume` as a function), and `@remotion/captions` (`parseSrt`, `createTikTokStyleCaptions`). https://www.remotion.dev/docs/

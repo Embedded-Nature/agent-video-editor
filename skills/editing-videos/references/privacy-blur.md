@@ -24,6 +24,14 @@ Vision; the blurred files went back into Final Cut as media replacements.
 
 ## Finding every frame
 
+- **Check every clip the car is in for its plate, not only the clips you blurred for something else.** A drive-by
+  blurred only for a banner had the owner's plate readable for four frames as the car passed, and again, smeared and
+  small, as it drove away. It had been in three delivered versions before anyone noticed.
+- **A smeared, shaking plate won't follow.** Template matching lost a motion-blurred plate within a frame. Place it
+  by hand in every frame (measure the even frames, interpolate the odd ones) and feed the boxes straight in as exact
+  anchors. Measure on exact frame numbers (`select=eq(n,K)`): seeking by time landed a frame off, and two boxes built
+  from it missed the plate.
+
 - **Readers miss far and small text.** Neither Vision's text reader nor its detector found a plate a few
   dozen pixels wide, even upscaled. Review every used clip by eye on a contact sheet, and seed what the
   reader misses by hand: one box at a few times, then follow it with template matching (normalised
@@ -54,6 +62,12 @@ Vision; the blurred files went back into Final Cut as media replacements.
   render. A properly blurred plate kept 0.1–3% of its detail; a readable ghost kept 11–17%. Flag anything
   over 8% where the source had real detail. Render the measurement in float: 8-bit rounding hid the
   difference, and clamp to the extent so the frame border doesn't count as an edge.
+- **Don't loop on targets you placed by hand.** The detail check flags anything with detail within 0.3 s of a
+  sighting. Fed back as anchors, those flags became new sightings, and each round walked a plate blur 0.3 s further
+  back, until it sat over the car for 1.7 s. For hand-placed targets render once, scan once, and judge each flag by
+  eye (box before the plate appears, or after it leaves, is fine).
+- **Defined means about 1.4x the text height.** A fitted pad of half the box height each side still read as a block
+  over the building; 0.2 (with short holds, so nothing lingers at the edge) read as a clean bar on the number.
 - **Loop until clean.** Feed each leak back as an anchor, render again and check again; it settled within
   a few rounds per clip. Then look at a before/after sheet of every blurred shot before swapping it in.
 
