@@ -184,6 +184,17 @@ payoff **[house]**.
   fcp-mcp-server, use `add_audio` without a parent: a music bed. Check where it landed: before the fork's
   v0.36.1-en.5 fix, a file with a compound clip got the bed attached 14 minutes in and cut to the
   compound's length.
+- **A clip's state is not the same as whether anyone is talking.** "Work" clips were tagged no-talk, but the host
+  talked over plenty of them. There the bed sat about 12 dB under the voice, and in the worst spots level with
+  it, and the person found the music distracting. Check every spoken phrase, not every state. Measure the voice from
+  the camera file (plus the clip's own volume) and the score at the same timeline time, as K-weighted loudness.
+  Where the score is less than about 24 dB under, dip it just enough, at most 18 dB:
+  - ramp in 0.3 s before the phrase, release 0.5 s after it;
+  - phrases under 1.5 s apart share one dip, so the bed doesn't pump.
+
+  Write the dips as volume keyframes on the score clip (fcp-mcp-server `set_keyframes`, property `volume`, dB),
+  so they stay editable in the NLE. On the reference film this took the median gap from 18 to 27 dB and the worst
+  from 0.7 to 18.7 dB, with 144 keyframes.
 
 ## Sound effects: when to use them and when not to
 
