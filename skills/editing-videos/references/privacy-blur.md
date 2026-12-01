@@ -32,6 +32,10 @@ Vision; the blurred files went back into Final Cut as media replacements.
   anchors. Measure on exact frame numbers (`select=eq(n,K)`): seeking by time landed a frame off, and two boxes built
   from it missed the plate.
 
+- **Put a seed on the frame the box was measured on.** A reader's sample time, taken by seeking, sat one frame from the
+  frame it read. On a banner sliding 3% of the frame width per frame, the seed and everything followed from it ran one
+  frame behind, and the first digits stayed readable beside the blur. Snap each seed to its exact frame index and
+  check one followed box against a gridded zoom of that frame before rendering.
 - **Readers miss far and small text.** Neither Vision's text reader nor its detector found a plate a few
   dozen pixels wide, even upscaled. Review every used clip by eye on a contact sheet, and seed what the
   reader misses by hand: one box at a few times, then follow it with template matching (normalised
@@ -49,6 +53,9 @@ Vision; the blurred files went back into Final Cut as media replacements.
 
 - **Feather outward from the full padded box,** before clipping to the frame. Feathering inward from a box
   already cut by the frame edge left a readable ghost at the edge.
+- **With no hold, compare times with a tolerance.** A track with hold 0 (so nothing lingers past the plate) left its
+  first and last frames unblurred: anchor times were rounded to five decimals, the decoder's frame times were not,
+  and an exact time match missed by microseconds. Allow about a millisecond either side.
 - **Boxes used as given stay as given.** Edge-follow and hand-seed boxes already fit the object; padding
   them again, or snapping them to a full plate size, blocked the car or kept the blur from leaving frame.
 
