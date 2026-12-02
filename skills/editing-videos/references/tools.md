@@ -246,3 +246,7 @@ Upstream releases are merged into the fork, so pin a tag, never a branch.
 - **[house]**, delivery and cleanup: a 3840×2160 camera stays 4K on the timeline and the YouTube export; a
   1080p render is a preview. After publish, only agent renders and segment encodes are trash. `Movies/exports`,
   camera masters, and an unfinished sequence stay.
+
+- **Build the next version from the NLE's own export when the person has one.** A Final Cut export carries Final
+  Cut's own media identities and drops unused assets. Swapping media into that file, instead of into the last file
+  you wrote, avoids the duplicate-media import errors.

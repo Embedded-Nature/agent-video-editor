@@ -27,6 +27,14 @@ Vision; the blurred files went back into Final Cut as media replacements.
 - **Check every clip the car is in for its plate, not only the clips you blurred for something else.** A drive-by
   blurred only for a banner had the owner's plate readable for four frames as the car passed, and again, smeared and
   small, as it drove away. It had been in three delivered versions before anyone noticed.
+- **"Too small to read" is the viewer's call, not yours.** A drive-by plate about 20 px wide at 4K was left
+  unblurred as unreadable, and the person read it on their screen, along with a cold-open clip nobody had checked
+  for a plate. If the characters can be told apart at full resolution, blur them. Check the hook and the closing
+  drive-bys as carefully as the middle.
+- **A plate ~20 px wide defeats both the template tracker and a bright-blob detector.** The template loses it in
+  a few frames, and a blob search drifts to exhaust tips and reflectors. Measure the plate centre on exact frames
+  under a 2x grid (every 4 frames, more where the car turns), interpolate a box per frame along that path, and size
+  it at about twice the plate so a few pixels of error can't uncover a letter.
 - **A smeared, shaking plate won't follow.** Template matching lost a motion-blurred plate within a frame. Place it
   by hand in every frame (measure the even frames, interpolate the odd ones) and feed the boxes straight in as exact
   anchors. Measure on exact frame numbers (`select=eq(n,K)`): seeking by time landed a frame off, and two boxes built
