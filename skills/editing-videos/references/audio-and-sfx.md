@@ -244,6 +244,12 @@ ffmpeg -i render.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=<inpu
 
 - The `loudnorm` report goes to **stderr**, not stdout: reading stdout gives nothing.
 - Verify with `ffmpeg -i final.mp4 -af ebur128=peak=true -f null -`: I close to the target, true peak ≤ -1.
+- **Master the person's export, not your timeline's numbers** **[house]**. A Final Cut export of a mix leveled near
+  -14 measured -14.4 LUFS with exhaust peaks at +0.9 dBTP: over full scale, so `loudnorm`'s linear mode
+  couldn't lift it. What worked: gain, then a limiter oversampled 4x, then back to 48 kHz, with the video copied:
+  `volume=<g>dB,aresample=192000,alimiter=limit=0.83:level=false:attack=1:release=60:asc=1,aresample=48000`,
+  written as 24-bit PCM in a .mov. The limiter takes about half a dB off the integrated level, so measure the result
+  and adjust the gain once: +0.5 dB landed at -14.5, +1.0 dB at -14.15 LUFS and -1.6 dBTP.
 - In an NLE: a loudness meter on the master bus (Premiere, Resolve and Final Cut each ship one) and
   a true-peak limiter last in the chain.
 

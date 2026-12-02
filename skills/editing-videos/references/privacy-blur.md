@@ -39,8 +39,12 @@ Vision; the blurred files went back into Final Cut as media replacements.
   midpoint of two hand-placed boxes lagged the plate, and the last character showed past the blur's leading edge.
   Measure every frame through the fastest part, and widen the box on the side the plate is moving toward.
 - **Check the person's export, not only your render.** Look at the plate frames again in the NLE's export, and
-  check its frame count against the timeline: one export came out 31 frames short, most likely an export range
-  left set in the NLE.
+  check its frame count against the timeline. If it's shorter, ask before calling it a mistake: one export ended
+  31 frames early because the person had cut off engine noise on purpose.
+- **Grab check frames by seeking, not by decoding from the start.** `select=eq(n,K)` from frame 0 decodes the whole
+  file for every frame: ten frames near the end of a 16-minute 4K export kept every core busy for minutes and
+  heated the person's machine. Seek to a few frames before the target and count from there
+  (`-ss (K-6)/fps -i … -vf select=eq(n\,6)`), with `-threads 4`. Check the first grab against a slow one.
 - **A smeared, shaking plate won't follow.** Template matching lost a motion-blurred plate within a frame. Place it
   by hand in every frame (measure the even frames, interpolate the odd ones) and feed the boxes straight in as exact
   anchors. Measure on exact frame numbers (`select=eq(n,K)`): seeking by time landed a frame off, and two boxes built
