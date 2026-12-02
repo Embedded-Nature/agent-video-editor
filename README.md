@@ -71,6 +71,9 @@ Then ask the agent things like:
 
 > Make a 50-second trailer and a Short for my oil change how-to. Make it fun, like a viral video.
 
+> Finish my 16-minute car how-to in Final Cut: level the audio clip by clip, grade it to my photos, score it,
+> blur my licence plate and add graphics that explain the parts.
+
 ## What it does
 
 The skill has two layers and three asset kits. The **core** is editing craft that holds for any video and
@@ -82,11 +85,12 @@ copied into the project.
 |---|---|
 | **Pacing with sources** | What a cut is for, shot length, J and L cuts, jump cuts, b-roll and transitions, with a pacing table for talking heads, vlogs, explainers, screen tutorials, podcasts and Shorts. Every number says where it comes from: official documentation, study, creator practice or our own experience. |
 | **Hook and retention** | The first 30 s as YouTube measures them, a hook per video type, chapters, end screens. |
-| **Graphics, text and captions** | Graphics anchored to the word that names them and never empty, reading time for text, caption timing and layout, zoom and punch-in, safe zones. |
-| **Audio with levels** | Dialogue cleanup, room tone, music under the voice and ducking, sound effects, and masters for YouTube and podcast feeds, in LUFS and dB. |
-| **Basic color** | Exposure, white balance and matching shots, LUTs as a starting point, SDR and HDR delivery. |
-| **Publishing and licensing** | Thumbnail, title, description and chapters to YouTube's specification; which music, sound effects and footage are safe for a monetized channel. |
-| **Any tool** | How to apply it in Premiere Pro, DaVinci Resolve, Final Cut Pro or CapCut (edit decision lists, markers, caption files, instructions with numbers), in ffmpeg, in Remotion or in HyperFrames. |
+| **Graphics, text and captions** | Graphics anchored to the word that names them and never empty, reading time for text, caption timing and layout, zoom and punch-in, safe zones. Graphics for an NLE timeline: built in HTML, rendered frame by frame to transparent ProRes 4444 and placed over handheld footage. |
+| **Audio with levels** | Dialogue cleanup, room tone, music under the voice and ducking, sound effects, and masters for YouTube and podcast feeds, in LUFS and dB. A long how-to is levelled clip by clip by role, and its score is checked against every spoken phrase and dipped where it sits too close to the voice. |
+| **Basic color** | Exposure, white balance and matching shots, LUTs as a starting point, SDR and HDR delivery. A channel LUT built from the owner's own photos, one per camera, measured in L\*a\*b\*. |
+| **Privacy blur** | Licence plates, signs and phone numbers: how tight to blur on a channel where the car is the subject, finding plates too small for a text reader, hand-placed boxes through a fast pan, a per-frame detail check, and rechecking the person's export. |
+| **Publishing and licensing** | Thumbnail, title, description and chapters to YouTube's specification; titles and thumbnails grouped for Test & Compare; a watermark and captions from the transcript; mastering the NLE's export to -14 LUFS; which music, sound effects and footage are safe for a monetized channel. |
+| **Any tool** | How to apply it in Premiere Pro, DaVinci Resolve, Final Cut Pro or CapCut (edit decision lists, markers, caption files, instructions with numbers), in ffmpeg, in Remotion or in HyperFrames. Final Cut timelines are written with [fcp-mcp-server](https://github.com/Embedded-Nature/fcp-mcp-server), never by hand: the person imports and exports. |
 | **Review before showing** | A checklist of what is measured, what is seen and what is heard before a cut is shown. |
 
 | Recipes | |
@@ -212,7 +216,7 @@ skills/editing-videos/
 ├── SKILL.md                    entry point: process, core rules, pick your recipe, index
 ├── review-checklist.md         the universal review before showing a cut
 ├── references/                 the core: pacing and cuts, hook and retention, graphics and captions,
-│                               audio, color, thumbnail and title, licenses, tools
+│                               audio, color, privacy blur, thumbnail and title, licenses, tools
 ├── recipes/                    one file per video type, loaded only when needed
 │   ├── talking-head.md
 │   ├── vlog.md
@@ -255,6 +259,10 @@ with any tool. Only the narrated screen tutorial templates need:
   upwards for keys or copy them.
 - Recording: Playwright. Editing and rendering: [HyperFrames](https://github.com/heygen-com/hyperframes) and
   its skills.
+
+Final Cut work needs the Embedded-Nature fork of fcp-mcp-server, which adds clip_path targeting, media
+replace, Custom LUTs, speed ramps, J and L cuts and project naming. Run it with
+`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.9 fcp-mcp-server`.
 
 The search tools of the sound library, the graphics kit and the meme reference need Node. Rebuilding the
 library's synthesized sounds with `library/tools/synthesize.py` needs Python with numpy, and `ffmpeg`.

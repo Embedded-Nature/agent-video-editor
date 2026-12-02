@@ -36,7 +36,7 @@ It does not replace the tool. On mechanics (file formats, APIs, a renderer's con
 or skills rule; on editorial matters, this skill does. `references/tools.md` maps the craft onto each tool.
 
 A Final Cut timeline has one path, the same one in `references/tools.md`: write it with
-[fcp-mcp-server](https://github.com/DareDev256/fcp-mcp-server), then stop. Do not hand-author the XML.
+[fcp-mcp-server](https://github.com/Embedded-Nature/fcp-mcp-server) (the fork pinned in `references/tools.md`), then stop. Do not hand-author the XML.
 The user imports it in Final Cut and exports 4K. Do not use the older dreliq9 `fcp_mcp` package for new
 work.
 
@@ -51,7 +51,6 @@ work.
 | 5 | **Graphics and text** | Graphics only where they explain; text anchored to speech; captions | `references/graphics-and-text.md`, `graphics/`, `memes/` |
 | 6 | **Audio** | Clean the dialogue, room tone, music under the voice, sound effects, then the master | `references/audio-and-sfx.md`, `library/` |
 | 7 | **Color** | Exposure, white balance, matching shots; a look only after | `references/color.md` |
-| `references/privacy-blur.md` | Blurring plates, signs and phone numbers: what and how tight, finding far and edge-cut text, outward feather, a per-frame detail check, drop-in replacements |
 | 8 | **Review** | The recipe's checklist, then the core checklist, with frames and headphones | `review-checklist.md` |
 | 9 | **Export** | Only with the person's approval: format, loudness master, check the file | `references/audio-and-sfx.md`, `references/tools.md` |
 | 10 | **Publishing** | Title, thumbnail, description, chapters, captions, credits | `references/thumbnail-title-description.md`, `references/licenses.md` |
@@ -180,6 +179,7 @@ node memes/search.mjs fail --risk low
 | `references/audio-and-sfx.md` | Target levels; dialogue cleanup; room tone; music, ducking and how-to bed auditions; computing gains; levelling a how-to clip by clip; scoring a long how-to to the picture; sound effects; mastering |
 | `references/color.md` | Order of work; LUTs as a starting point; matching shots; a channel LUT built from the owner's photos; SDR and HDR delivery |
 | `references/thumbnail-title-description.md` | Thumbnail spec and practices, A/B tests, title, description, hashtags, chapters; how-to title, thumb and upload pack |
+| `references/privacy-blur.md` | Blurring plates, signs and phone numbers: what and how tight, finding far and edge-cut text, outward feather, a per-frame detail check, drop-in replacements |
 | `references/licenses.md` | Music, SFX and footage sources for a monetized channel; fair use; Content ID |
 | `references/tools.md` | Applying the craft in an NLE (EDL, markers, captions, instructions), ffmpeg, Remotion and HyperFrames; Final Cut timelines via fcp-mcp-server, then stop; 4K delivery and cleanup; fcp-mcp-server pitfalls (repeated clip names, markers, relink) |
 | `review-checklist.md` | The universal review: measured, by eye, by ear, before publishing |
