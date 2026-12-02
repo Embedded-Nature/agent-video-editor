@@ -74,6 +74,16 @@ Learned finishing a 4K garage job **[house]**. Music beds stay in `audio-and-sfx
   background removed, never a redraw and never a checkerboard baked in.
 - **Upload pack.** Next to the final export, one markdown file with copy-paste title, description, chapters
   and tags.
+- **Watermark.** A channel mark over the whole film: white, at about 50% opacity with a faint shadow, in a top corner
+  inside action safe, away from chapter tags and the bottom-centre labels. It reads on dark shots and nearly
+  disappears on bright ones, which is the point. fcp-mcp-server takes no stills, so make it a full-length HEVC clip
+  with alpha (videotoolbox, `-alpha_quality 0.9`, `-tag:v hvc1`): 16 minutes at 4K came to 63 MB, against about 10 GB
+  as ProRes 4444. Check the alpha with AVFoundation (`ContainsAlphaChannel`), because ffprobe reports only the base
+  layer. A full-length overlay also hides real flash frames from the timeline checker, so look for one-frame
+  storyline pieces yourself.
+- **Captions from transcripts.** Map the words of the 1x pieces to the timeline, drop fillers, filter out engine noise
+  the recogniser heard as words (the same short word over and over), and spell part names as on the box.
+  Don't strip "mm" as a filler from "10mm": check for digits first.
 
 ## Sources
 
