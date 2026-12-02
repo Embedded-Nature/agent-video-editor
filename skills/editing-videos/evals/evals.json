@@ -54,6 +54,48 @@
       "prompt": "In my HyperFrames tutorial I want an arrow pointing at the Save button, the \"this is fine\" dog when the import fails, and a whoosh and a room tone underneath. My voice is at -17 LUFS. What do I use and how loud?",
       "expected_output": "Takes the arrow from graphics/ (node graphics/search.mjs arrow), copies the snippet into the composition and calls its gfx function with at anchored to the word that names the button. For the meme, reads memes/README.md and the catalog entry: does not use the original image, recreates the joke with its own graphics or licenses the original, and states its Content ID risk. Finds the whoosh and the room tone with node library/search.mjs --voice -17, which puts effects 15 dB under the voice and ambience 30 dB under it, places the whoosh 2-4 frames before the visual change, and copies both files into the project.",
       "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "My 16-minute car how-to is shot on a chest camera and I talk while I work. Remove the awkward silences, but lightly: no awkward cuts, and I don't want it to look out of sync where I'm pointing at things.",
+      "expected_output": "Treats transcript gaps of 1 s or more only as candidates. Skips pauses where the host shows or points at a part (deictic words like this, here, like that, or hand movement in frame), and pauses where the camera moves. For each remaining one, picks the steadiest frame inside a window that keeps a breath, checks the audio level at the cut frame against the room tone, and adds 3-frame audio fades. Shows a frame strip and a before/after preview of each cut before applying anything. Never moves pointing lines off their picture. Proposes a small total, around 10 s on 16 minutes.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "After your trims in my Final Cut XML there are weird overlapping blips at 2:36. Also, I saved my timeline. Can you see my changes?",
+      "expected_output": "Explains that a saved library is not readable and asks for File › Export XML into the project folder. Diffs the new export against its own output to locate 2:36. Checks whether that spot is one of its cuts or a sped-up clip, and counts transcript words in the clip's source range. If speech is playing at 4x or more, it fades that voice out with set_keyframes. If it is one of its cuts, it measures the level at the cut frame and adds audio fades. Writes every change through fcp-mcp-server to a new file, never over the export.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "My car how-to was shot over four days and the voice level jumps around between scenes. The first start and the drive-by at the end are the payoff. Even it out in my Final Cut timeline.",
+      "expected_output": "Measures every 1x clip on the timeline with ebur128 and gives each one a role. Talking goes toward about -18 LUFS, the car (first start, revs, drive-by) about 3 dB above the voice, and work sounds without talking no louder than -22. Caps each gain so no clip peaks above -1 dBFS. Sets the gains through fcp-mcp-server set_keyframes, rewriting clips that already carry fades in replace mode. Lists clips it cannot key, such as phone clips at another frame rate. Tells the person to add Voice Isolation and a leveller only on the talking range, never on the car, and leaves the -14 LUFS master for after the music is in.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "My car video mixes an action cam with a couple of iPhone clips (one is HDR). My photos of the car are already graded the way I like. Make me a LUT so the video matches.",
+      "expected_output": "Pulls a frame from every clip on the timeline and measures black, mid and top end, clipping, and the grey cast (a*/b* of near-neutral mid-tones) per camera. Measures the owner's photos the same way as the target. Builds one .cube per camera: white balance in linear light, a luma tone curve with a soft shoulder, saturation in the mids only. Applies each LUT to the frames with ffmpeg lut3d and re-measures until the cast and the top end match the photos, and offers a brighter variant. Leaves dark scenes dark. Says the HLG clip must be tone-mapped by the NLE first, tags untagged renders as Rec. 709, and shows before/after stills.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "Score my 16-minute car how-to. I talk most of the time, there are short sped-up sections, and the first start and the drive-bys at the end should have no music.",
+      "expected_output": "Maps every clip to talk, work, drive, logo or car from the timeline and transcript. Renders continuous stems (an always-on bed, groove, lift) on one bar grid with the downbeat on the logo, and rides their gains to the map with short ramps. Sets levels per state, measured with ebur128: talk about -36 LUFS (about 18 dB under a -18 voice), work about -28, drive about -17, car silent. Puts risers into drive cuts and a tension riser before the first start, then a hard stop. Rotates the progression per chapter. Places the score as one connected Music clip under the whole timeline and checks it starts at 0:00 and runs the project's full length.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Blur my licence plate and a phone number on a building in my car video. It's an automotive channel, so don't hide the car.",
+      "expected_output": "Agrees the must-blur list, then scans every used clip with a text reader at source resolution and also reviews the clips by eye, hand-seeding far or small plates the reader misses and following them by template match. Fits the plate blur closely (pad about a quarter of the plate height, small outward feather from the unclipped box) and lets the phone-number blur be looser. Follows each target out of the frame edge until under about 12% is visible. Checks every frame of the render against the source, in step, for both readable text and kept edge detail (over about 8% of the source's), loops until clean, shows a before/after sheet, and swaps the clips in at the source's size, frame count and colour tags with media replace.",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Add transitions to my car how-to. I want it to feel like MKBHD meets automotive, not a wedding video.",
+      "expected_output": "Proposes no dissolves, fades to black or preset transitions, and no synthetic whip pans on handheld footage. Keeps hard cuts on action, finds sped stretches that continue the same take at 1x on both sides and ramps them (about 0.4 s eases, hold speed solved so the length and later cuts stay put), adds short J-cuts of the next scene's room sound at day or place changes where the source has handles, keeps big moments such as a first start as hard cuts on the sound, checks day changes open on an establishing shot, and rolls cuts under music onto the score's beats without moving the cut the score is timed to. Shows the list for approval before building.",
+      "files": []
     }
   ]
 }

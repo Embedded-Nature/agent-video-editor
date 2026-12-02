@@ -15,6 +15,7 @@ in HyperFrames (`tools.md`). Sources at the end.
 - [Safe zones](#safe-zones)
 - [Legibility on a phone](#legibility-on-a-phone)
 - [Brand consistency](#brand-consistency)
+- [Building graphics for an NLE timeline](#building-graphics-for-an-nle-timeline)
 - [Sources](#sources)
 
 ## When to use a graphic
@@ -139,6 +140,33 @@ captions are neither, but they are the norm on Shorts, Reels and TikTok, where t
 - One skin across intro, cards, graphics, captions and closing: same palette, typography, radius, shadow
   and animation curve. Define it once (a style sheet, an NLE template, a design file) and reuse it.
 - The brand appears where there is no content to show; footage does not need a frame around it.
+
+## Building graphics for an NLE timeline
+
+Learned putting labels, chapter tags and an explainer overlay into a 4K Final Cut timeline without hand-writing
+FCPXML **[house]**.
+
+- **Plan against the cut as it stands.** Two planned labels pointed at lines that earlier trims had already removed.
+  Map every anchor word to the current timeline, on a 1x piece of its clip, before designing anything.
+- **Start on the cut, not a few frames before it.** A title placed 0.3 s before its word started six frames inside
+  the previous shot (the channel intro). If the word comes just after a cut, start the graphic on the cut.
+- **An explainer over handheld footage becomes a cutaway.** Rings and arrows can't stay on a walking camera. A
+  full-frame still of a steady shot, with a slow push-in (100-104%), carries the overlay while the voice runs on
+  underneath. Give that still the same grade as the footage around it, and leave the transparent graphics ungraded.
+- **Render each graphic as its own transparent clip** (ProRes 4444 with alpha, at the timeline's size and rate) and
+  attach it as a connected clip above any b-roll lane, hung from the storyline clip under its first frame. Separate
+  clips can be nudged or deleted in the NLE without a re-render.
+- **HTML to frames:** drive headless Chrome over its DevTools protocol. Lay the page out at 1280x720, capture at device
+  scale 3 for 3840x2160, and set a transparent default background. For each frame, pause every animation and set its
+  `currentTime` to the frame's exact time: this is deterministic and takes about 10 s for a 3 s label. Open the
+  DevTools websocket without an Origin header, or Chrome refuses it.
+- **Two animations on one property:** give the exit animation `forwards` fill, not `both`. With `both`, it holds its
+  first keyframe (fully visible) from time zero and hides the fade-in.
+- **Check each graphic over its real frame.** When picking one frame of the graphic with `select`, reset its
+  timestamps (`setpts=PTS-STARTPTS`) before overlaying it on a single frame of footage. Otherwise the overlay pairs
+  the footage with the graphic's first, empty frame and shows nothing.
+- **Validator noise:** a timeline checker may report a transparent graphic that ends or starts a few frames from a
+  cut as a flash frame. It isn't one: the picture underneath is continuous.
 
 ## Sources
 

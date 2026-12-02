@@ -14,6 +14,7 @@ the tool wins on mechanics (file formats, APIs, rendering) and this skill wins o
 - [HyperFrames](#hyperframes)
 - [The same rule in each tool](#the-same-rule-in-each-tool)
 - [Delivery and cleanup](#delivery-and-cleanup)
+- [fcp-mcp-server in practice](#fcp-mcp-server-in-practice)
 - [Sources](#sources)
 
 ## Which route fits
@@ -162,6 +163,79 @@ NLE project); see `audio-and-sfx.md`.
   camera masters, or a sequence that is not finished. On the job that set this, the exhaust cut was deleted
   with the finished oil and filter renders and had to be restored.
 
+## fcp-mcp-server in practice
+
+Learned trimming, levelling and cleaning up a 4K Final Cut project **[house]**. Run the Embedded-Nature fork
+at a pinned tag. It is upstream 0.36.1 plus the clip_path tools below, sent upstream as a PR:
+`uvx --from git+https://github.com/Embedded-Nature/fcp-mcp-server@v0.36.1-en.9 fcp-mcp-server`.
+Upstream releases are merged into the fork, so pin a tag, never a branch.
+
+- **Final Cut must export.** Saving only updates the library, which the agent cannot read. After every
+  round in Final Cut, the person exports XML (File › Export XML…) into the project folder. New versions of
+  Final Cut write a `.fcpxmld` bundle, and the timeline is its `Info.fcpxml`.
+- **Name every version you hand back.** Final Cut matches an imported project by its uid, so an edited
+  export that keeps the old name and uid imports looking like the old version. Finish each build with
+  `edit.set_project_name` (new name, fresh uid), e.g. "… Q" for version q.
+- **Work on a copy.** Copy `Info.fcpxml` into a work folder. Each server call writes a new numbered file
+  there: outputs must be new paths under the input's folder. Copy the last one out under a new name, and
+  never overwrite the person's export.
+- **Address clips by `clip_path`, not by name.** Final Cut gives every bladed piece the same name. A name
+  reaches only the last piece (`split_clip`, `trim_clip`) or the first (`delete_clips`).
+  - `inspect.list_keyframes` prints each clip's exact path. Split, trim, delete, `set_keyframes`,
+    `set_audio_enhancements` and `replace_media` all take it.
+  - Resolve every path before a batch: deleting a clip shifts the `[n]` of later siblings.
+- **The dialogue chain goes in the XML:** use `edit.set_audio_enhancements` (Voice Isolation, Loudness, Noise
+  and Hum Removal, EQ preset). Final Cut stores these in an `<audio-channel-source>` per clip, amounts as
+  fractions (0.35 is 35%).
+  - Apply them to the talking clips only, never the car.
+  - Mirror the settings the person used on earlier videos; they are in their old exports.
+- **Swap media with `edit.replace_media`, never `relink_media`.** Relinking rewrites only the path, and
+  Final Cut matched the old asset by uid and kept the old file. `replace_media` gives the clip a new asset
+  with its own probed format, keeping its timing, speed, fades, markers and connected clips.
+- **LUTs:** use `edit.set_custom_lut` with the `.cube`. It writes Final Cut's Custom LUT effect the way
+  Final Cut does: the LUT param is Motion's encoding of an archived `"<id>:<name>"`.
+  - **The id is Final Cut's own, not the file's MD5.** On Final Cut 12, a file whose MD5 is `97f8b346…` was
+    registered as `c8adacad…`.
+  - The first time, the tool writes a placeholder and every clip shows "Offline". The person chooses the
+    `.cube` once in any one clip and exports. Run the tool again on that export: it reuses the id Final Cut
+    wrote, and every clip resolves.
+  - Final Cut keeps that LUT for good. Later imports with the same name resolve, so keep LUT files and names
+    stable, and make new looks as new names.
+- **Speed ramps:** `edit.set_speed_curve` with `accept_fcp_export: true`. Without the flag it refuses every
+  clip of a graded Final Cut timeline (a static LUT, chapter markers, Final Cut's two-point smooth2 maps, odd
+  source timebases). Keyframes are whole frames; `ripple: false` keeps the length, so solve the hold speed
+  for the source the clip must cover.
+- **A ramp map must look like Final Cut's own.** A map covering only the visible clip, on mixed fine
+  timebases, froze Final Cut 12.3 when the clip was clicked: its audio retiming reads past the clip's ends
+  and sampled the curve there without end. en.9 writes the map from media start to media end on Final
+  Cut's 1/120000 s tick. Ship a no-ramp fallback with the first ramped version.
+- **When Final Cut freezes, read its hang report** before guessing: `/Library/Logs/DiagnosticReports/Final
+  Cut Pro_*.hang` is readable and names the stuck call (there, `OZSpline::sampleSplineSegments` under
+  `FFRetimingAudioEffect`).
+- **J and L cuts:** `edit.set_split_edit` with `audio_lead` / `audio_lag` in frames, written as Final Cut's
+  `audioStart` / `audioDuration`. It needs source handles and refuses retimed clips.
+- **Roll a cut** with two `trim_clip` calls, ripple on: the outgoing clip's `trim_end` and the incoming
+  clip's `trim_start` by the same `±Nf`. The sequence length and every later clip stay put.
+  - Never touch Final Cut's LUT store: it is another app's sandboxed data.
+- **Other effects with encoded settings:** use `edit.copy_filters`. Have the person apply the effect once
+  in Final Cut and export, then copy that exact element onto the other clips.
+- **Markers:** fix wording with `mark.edit_markers`, matching the marker's exact text. Splits drop the
+  markers inside a removed range, so count markers before and after, and add lost ones back with
+  `mark.add_marker`.
+- **Validate the person's export first.** `diagnose.validate_timeline` reports flash frames and duplicate
+  frames that are already in their edit. Run it on the export and again on your output, so you only claim
+  the problems you introduced. Spine elements you did not touch should match the export byte for byte;
+  diff them to prove it.
+- **Final Cut's own fades:** its exports write audio fades as `<fadeIn>`/`<fadeOut>` inside `adjust-volume`.
+  Prefer them to keyframed fades when the tool offers them.
+
+- **Swapping a clip back to media the library already holds: reuse the library's uid.** `replace_media` gives
+  the asset a new uid, and Final Cut refuses a file it already knows under another one ("cannot be imported again
+  with a different unique identifier"). Take the uid from an earlier version that used the file and set it on the
+  new asset.
+- **Tiling stills from a ProRes render with ffmpeg:** they decode as 16-bit RGB while camera files decode as 8-bit,
+  and a mixed image sequence stops after the first frame. Add `format=rgb24` to each extraction.
+
 ## Sources
 
 - **[Remotion]**: Remotion docs, `<Audio>` and `<OffthreadVideo>` (`trimBefore`, `durationInFrames`, `volume` as a function), and `@remotion/captions` (`parseSrt`, `createTikTokStyleCaptions`). https://www.remotion.dev/docs/
@@ -172,3 +246,7 @@ NLE project); see `audio-and-sfx.md`.
 - **[house]**, delivery and cleanup: a 3840×2160 camera stays 4K on the timeline and the YouTube export; a
   1080p render is a preview. After publish, only agent renders and segment encodes are trash. `Movies/exports`,
   camera masters, and an unfinished sequence stay.
+
+- **Build the next version from the NLE's own export when the person has one.** A Final Cut export carries Final
+  Cut's own media identities and drops unused assets. Swapping media into that file, instead of into the last file
+  you wrote, avoids the duplicate-media import errors.

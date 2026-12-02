@@ -51,6 +51,7 @@ work.
 | 5 | **Graphics and text** | Graphics only where they explain; text anchored to speech; captions | `references/graphics-and-text.md`, `graphics/`, `memes/` |
 | 6 | **Audio** | Clean the dialogue, room tone, music under the voice, sound effects, then the master | `references/audio-and-sfx.md`, `library/` |
 | 7 | **Color** | Exposure, white balance, matching shots; a look only after | `references/color.md` |
+| `references/privacy-blur.md` | Blurring plates, signs and phone numbers: what and how tight, finding far and edge-cut text, outward feather, a per-frame detail check, drop-in replacements |
 | 8 | **Review** | The recipe's checklist, then the core checklist, with frames and headphones | `review-checklist.md` |
 | 9 | **Export** | Only with the person's approval: format, loudness master, check the file | `references/audio-and-sfx.md`, `references/tools.md` |
 | 10 | **Publishing** | Title, thumbnail, description, chapters, captions, credits | `references/thumbnail-title-description.md`, `references/licenses.md` |
@@ -173,14 +174,14 @@ node memes/search.mjs fail --risk low
 
 | File | What it covers |
 |---|---|
-| `references/pacing-and-cuts.md` | Pacing table by video type with sources; what a cut is for; shot length; J and L cuts; jump cuts; b-roll; transitions; segmentation |
+| `references/pacing-and-cuts.md` | Pacing table by video type with sources; what a cut is for; shot length; J and L cuts; jump cuts; b-roll; trimming pauses in a hands-on how-to; sped-up clips and clone shots; transitions; tech-review transitions for a how-to (ramps, J-cuts, beats); segmentation |
 | `references/hook-and-retention.md` | How YouTube measures retention; the hook by type; open loops; chapters; end screen and closing |
 | `references/graphics-and-text.md` | When to use a graphic; anchored and never empty; text duration; captions and subtitles; zoom and punch-in; entrances; safe zones; legibility |
-| `references/audio-and-sfx.md` | Target levels; dialogue cleanup; room tone; music, ducking and how-to bed auditions; computing gains; sound effects; mastering |
-| `references/color.md` | Order of work; LUTs as a starting point; matching shots; SDR and HDR delivery |
+| `references/audio-and-sfx.md` | Target levels; dialogue cleanup; room tone; music, ducking and how-to bed auditions; computing gains; levelling a how-to clip by clip; scoring a long how-to to the picture; sound effects; mastering |
+| `references/color.md` | Order of work; LUTs as a starting point; matching shots; a channel LUT built from the owner's photos; SDR and HDR delivery |
 | `references/thumbnail-title-description.md` | Thumbnail spec and practices, A/B tests, title, description, hashtags, chapters; how-to title, thumb and upload pack |
 | `references/licenses.md` | Music, SFX and footage sources for a monetized channel; fair use; Content ID |
-| `references/tools.md` | Applying the craft in an NLE (EDL, markers, captions, instructions), ffmpeg, Remotion and HyperFrames; Final Cut timelines via fcp-mcp-server, then stop; 4K delivery and cleanup |
+| `references/tools.md` | Applying the craft in an NLE (EDL, markers, captions, instructions), ffmpeg, Remotion and HyperFrames; Final Cut timelines via fcp-mcp-server, then stop; 4K delivery and cleanup; fcp-mcp-server pitfalls (repeated clip names, markers, relink) |
 | `review-checklist.md` | The universal review: measured, by eye, by ear, before publishing |
 | `recipes/talking-head.md` | Talking-head recipe and checklist |
 | `recipes/vlog.md` | Vlog recipe and checklist |

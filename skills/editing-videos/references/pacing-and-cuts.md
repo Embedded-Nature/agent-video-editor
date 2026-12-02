@@ -17,7 +17,10 @@ is shown, without averaging. Source types:
 - [J and L cuts](#j-and-l-cuts)
 - [Jump cuts: when they are fine](#jump-cuts-when-they-are-fine)
 - [B-roll](#b-roll)
+- [Trimming pauses in a hands-on how-to](#trimming-pauses-in-a-hands-on-how-to)
+- [Sped-up clips and clone shots](#sped-up-clips-and-clone-shots)
 - [Transitions](#transitions)
+- [Transitions in a hands-on how-to, tech-review style](#transitions-in-a-hands-on-how-to-tech-review-style)
 - [Length and segmentation](#length-and-segmentation)
 - [Sources](#sources)
 
@@ -95,6 +98,52 @@ single-camera talking head **[YT-editing, official]**.
 - **It covers jump cuts** and continuity errors.
 - **License every clip** (`licenses.md`).
 
+## Trimming pauses in a hands-on how-to
+
+Learned trimming a 16-minute 4K car job shot on a head or chest camera **[house]**. The host talks while
+working, and the camera moves with them. A pause there is not dead air the way it is in a talking head.
+
+- **Do not cut on transcript gaps alone.** A pause of 1 s or more is only a candidate. Whisper word
+  timings drift by 0.1–0.4 s.
+- **Leave it alone when the host is showing something.** If the line before or after the pause says
+  "this", "these", "here", "right there", "like that" or "see", or a hand or a part is moving in the frame,
+  the pause is the demonstration. Keep it at 1x and locked to its picture. Do not slide that audio as a J or
+  L cut: the words would land on the wrong shot. On the job that set this, 9 of 24 candidate pauses were
+  someone holding up the old bolt, pointing at a plug or seating a pipe.
+- **Leave it alone when the camera moves through it.** A cut in the middle of a pan or a repositioning reads
+  as a glitch. Measure the motion: phase correlation between frames at 10 fps, 320 px wide. Cut only where
+  both sides are steady.
+- **Pick each cut frame, not just each cut.** Inside the window that keeps a breath (0.15–0.6 s after the
+  last word, 0.1–0.5 s before the next one), take the frame with the least camera motion.
+- **Check the audio at that exact frame.** Within 50 ms of the cut, the level should be within about 6 dB of
+  the room tone in that pause. Three of six cuts on that job landed 15–20 dB above it: on a word tail, a
+  breath or a tool noise. They played as blips.
+- **Fade every audio cut.** Use 3 frames out and 3 frames in. Where one side is loud, use about 6 frames on
+  that side. A hard audio cut through room tone clicks, even when the picture cut is invisible.
+- **Show the cuts before applying them.** Make a strip of three frames per cut: the frame going out, the
+  middle of what is removed, the frame coming in. Then make a short preview that plays 3 s before and 3 s
+  after each splice, with sound. The person approves each cut.
+- **A light trim is small.** On that job, 37 pauses of 1 s or more became 8 proposed trims and about 10 s
+  in total. Any more would have cut the demonstrations.
+
+## Sped-up clips and clone shots
+
+- **Mute speech in a speed-up.** At 4x and above, speech becomes overlapping chipmunk blips, even with pitch
+  preserved **[house]**. Before keeping the sound of a sped-up clip, count the transcript words in its
+  source range. If it has any, fade its voice to silence over about 8 frames and let the music or a whoosh
+  carry it. On the job that set this, 91 s of talking at 8x was the "blip" the host heard.
+- **The clone (multiplicity) time-lapse** shows one person working as several copies at once **[house]**.
+  It needs a locked-off stretch, so measure camera stillness first: the job's clip drifted for its first
+  19 s.
+  - Cut the still stretch into N parts (3 works) and play them side by side at 6–8x, so every action
+    appears once.
+  - The clean plate is the per-pixel median of 1 fps samples within ±30 s.
+  - Each copy's matte is the difference from that plate: threshold, open, close, fill holes, drop small
+    blobs, dilate, feather.
+  - Use the last part as the base, so the shot ends on the finished state.
+  - Aim for 7–10 s on screen. Render it from the camera file at the timeline's size (ProRes 422 HQ for a
+    4K Final Cut timeline), not from a proxy or an export.
+
 ## Transitions
 
 - **Cut = continuity.** **Dissolve = passage of time or a change of place or topic.** **Fade to black = end
@@ -104,6 +153,33 @@ single-camera talking head **[YT-editing, official]**.
   **[Material Design, official, for interfaces]**. In video, text has to be seen entering, so the core uses
   0.3–0.6 s (`graphics-and-text.md`).
 - Flashy transitions (spins, glitches) on every cut age a video fast. Keep them for a deliberate style.
+
+## Transitions in a hands-on how-to, tech-review style
+
+Learned finishing a 16-minute car how-to whose owner wanted a crisp tech-review look rather than the
+textbook dissolves above **[house]**. Ask which look the channel wants before proposing transitions: on
+that job "dissolve for a new day, fade to black at the end" was rejected outright.
+
+- **No dissolves, no fades to black, no preset transitions.** Hard cuts on action and on the beat. The film
+  ends on a cut.
+- **Don't fake camera moves on handheld footage.** A synthetic whip pan or push-in reads cheap next to the
+  motion-control moves that style borrows from. Let speed, sound and real parts do that work:
+  - **Speed ramps where a sped stretch runs on from 1x footage of the same take** (source-contiguous on
+    both sides). Ease about 0.4 s from 1x up to speed and back down, and solve the hold speed so the clip
+    keeps its length and ends on the next clip's first source frame: every later cut and the score stay
+    put. A sped clip that cuts to different footage stays a hard cut.
+  - **Sound-led cuts (J-cuts) on a change of day or place:** the next scene's room sound about 8 frames
+    before its picture. It needs media before the in-point; a clip that starts on its file's first frame
+    has none, so drop it there.
+  - **Part reveals and match cuts** where the footage has them (the old part, then the new one in the same
+    place).
+  - **Big moments stay hard cuts on the sound:** a first start lands on the engine.
+- **A day change is told by the opening shot,** a wide of the space, plus a small label in graphics. Check
+  each one opens on a clear establishing shot before adding anything.
+- **Cuts under music land on its beats.** Measure each cut against the score's grid (origin plus BPM) and
+  roll it to the nearest beat: trim the outgoing clip's end and the incoming clip's start by the same
+  frames, so nothing later moves. Leave the cut the score itself is timed to. On that job the drive-by
+  cuts were up to 6 frames off; after rolling, all were within half a frame.
 
 ## Length and segmentation
 

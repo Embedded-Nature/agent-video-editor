@@ -12,6 +12,8 @@ any tool; how to apply them in a specific one is in `tools.md`. The skill's own 
 - [Music under the voice](#music-under-the-voice)
 - [Auditioning music for a how-to](#auditioning-music-for-a-how-to)
 - [Computing a gain from measured levels](#computing-a-gain-from-measured-levels)
+- [Levelling a hands-on how-to clip by clip](#levelling-a-hands-on-how-to-clip-by-clip)
+- [Scoring a long how-to to the picture](#scoring-a-long-how-to-to-the-picture)
 - [Sound effects: when to use them and when not to](#sound-effects-when-to-use-them-and-when-not-to)
 - [Mastering for YouTube](#mastering-for-youtube)
 - [Sources](#sources)
@@ -117,6 +119,83 @@ gain = 10 ^ ((voice_lufs - under_voice - sound_lufs) / 20)    capped at 1
   <voice_lufs>` prints the gain for each match, with those three defaults ([`../library/`](../library/)). Its music comes at
   -16 LUFS and its effects and ambience at -22 LUFS.
 
+## Levelling a hands-on how-to clip by clip
+
+Learned on a 16-minute car job shot over four days on a chest camera **[house]**. On that job the voice
+ranged from −33 to −17 LUFS between clips, and the cut jumped in level at every scene.
+
+- **Measure every clip on the timeline, not the source files.** Run `ebur128=peak=true` on each 1x
+  clip's own source range. For clips under 1.5 s, use the median of the longer clips from the same file.
+  Leave sped-up clips out: their sound is muted or covered by music.
+- **Give each clip a role before choosing its target:**
+  - Talking: about −18 LUFS per clip, leaving room for the music and the master limiter.
+  - The car itself, as in a first start, revs or a drive-by: about 3 dB above the voice, so the payoff
+    is the loudest thing in the film.
+  - Work sounds with no talking: never above the voice (at most −22).
+- **Cap the gain so no clip peaks above −1 dBFS** before any limiter. Tool clanks set the peak on many
+  clips, so those come up only 1–3 dB. Close the rest of the gap with a per-clip leveller in the NLE
+  (Final Cut's Loudness enhancement, Premiere's Auto Match plus a compressor), not by pushing into
+  clipping.
+- **Never voice-isolate or denoise the car.** Final Cut's Voice Isolation removes exhaust sound. Apply it
+  only to the talking range, and leave the cold open, the first start and the drive-bys out.
+- **In Final Cut through fcp-mcp-server:**
+  - Set the gain with `set_keyframes` (property `volume`, one keyframe at frame 0).
+  - A clip that already has fade keyframes needs `mode: "replace"`, with every keyframe lifted by the
+    gain and the −60 dB ends left as they are.
+  - Clips at another frame rate, such as phone clips in a 29.97 project, cannot be keyed. List them for
+    the person.
+
+## Scoring a long how-to to the picture
+
+Learned scoring a 16-minute car job: 13 minutes of talking, 85 s of sped-up work, and the car itself as the
+payoff **[house]**.
+
+- **Map the picture first.** Give every clip on the timeline one kind:
+  - talk (a 1x clip with 3 or more transcript words);
+  - work (1x, no talking);
+  - drive (sped-up, the montage moments);
+  - logo;
+  - car (start-ups, revs, drive-bys).
+- **Render continuous stems and ride them; don't switch arrangements bar by bar.** The drive moments are
+  4–11 s bursts, so bar-by-bar layer changes sound choppy. One bar grid runs the whole length:
+  - a **bed** stem (pad, arp, bells) that is always on;
+  - a **groove** stem (kick, hats, bass);
+  - a **lift** stem (lead, open hats).
+  Each stem's gain follows the map with short ramps: about 0.6 s on the bed, 0.35 s on groove and lift.
+- **Levels per state, measured on the finished file:**
+
+  | State | Level (LUFS) | Notes |
+  |---|---|---|
+  | Talk | about −36 | Roughly 18 dB under a −18 voice |
+  | Work | about −28 | |
+  | Drive | about −17 | |
+  | Logo hit | about −16 | |
+  | Car | 0 | True silence: the gate's ramp is 6 ms, so there is no click |
+
+  Measure each state with `ebur128`. Bake these levels into the score so the clip sits at 0 dB in the NLE.
+- **Write to the cuts:**
+  - Align the grid so a downbeat lands on the logo.
+  - Put a short riser into each drive section and a sub hit on its cut.
+  - Put a tension riser under the line before the payoff, then a hard stop as the engine fires.
+  - Let the last chord ring a couple of seconds into the drive-bys rather than chopping it.
+- **Change the chord progression and arp pattern at each chapter** (from the chapter markers), so 16
+  minutes never reads as one loop.
+- **Place it as one connected clip under the whole timeline,** role Music, on its own lane. With
+  fcp-mcp-server, use `add_audio` without a parent: a music bed. Check where it landed: before the fork's
+  v0.36.1-en.5 fix, a file with a compound clip got the bed attached 14 minutes in and cut to the
+  compound's length.
+- **A clip's state is not the same as whether anyone is talking.** "Work" clips were tagged no-talk, but the host
+  talked over plenty of them. There the bed sat about 12 dB under the voice, and in the worst spots level with
+  it, and the person found the music distracting. Check every spoken phrase, not every state. Measure the voice from
+  the camera file (plus the clip's own volume) and the score at the same timeline time, as K-weighted loudness.
+  Where the score is less than about 24 dB under, dip it just enough, at most 18 dB:
+  - ramp in 0.3 s before the phrase, release 0.5 s after it;
+  - phrases under 1.5 s apart share one dip, so the bed doesn't pump.
+
+  Write the dips as volume keyframes on the score clip (fcp-mcp-server `set_keyframes`, property `volume`, dB),
+  so they stay editable in the NLE. On the reference film this took the median gap from 18 to 27 dB and the worst
+  from 0.7 to 18.7 dB, with 144 keyframes.
+
 ## Sound effects: when to use them and when not to
 
 **Yes**, sparingly, when the sound confirms something that happens on screen:
@@ -165,6 +244,12 @@ ffmpeg -i render.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=<inpu
 
 - The `loudnorm` report goes to **stderr**, not stdout: reading stdout gives nothing.
 - Verify with `ffmpeg -i final.mp4 -af ebur128=peak=true -f null -`: I close to the target, true peak ≤ -1.
+- **Master the person's export, not your timeline's numbers** **[house]**. A Final Cut export of a mix leveled near
+  -14 measured -14.4 LUFS with exhaust peaks at +0.9 dBTP: over full scale, so `loudnorm`'s linear mode
+  couldn't lift it. What worked: gain, then a limiter oversampled 4x, then back to 48 kHz, with the video copied:
+  `volume=<g>dB,aresample=192000,alimiter=limit=0.83:level=false:attack=1:release=60:asc=1,aresample=48000`,
+  written as 24-bit PCM in a .mov. The limiter takes about half a dB off the integrated level, so measure the result
+  and adjust the gain once: +0.5 dB landed at -14.5, +1.0 dB at -14.15 LUFS and -1.6 dBTP.
 - In an NLE: a loudness meter on the master bus (Premiere, Resolve and Final Cut each ship one) and
   a true-peak limiter last in the chain.
 
