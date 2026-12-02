@@ -35,6 +35,12 @@ Vision; the blurred files went back into Final Cut as media replacements.
   a few frames, and a blob search drifts to exhaust tips and reflectors. Measure the plate centre on exact frames
   under a 2x grid (every 4 frames, more where the car turns), interpolate a box per frame along that path, and size
   it at about twice the plate so a few pixels of error can't uncover a letter.
+- **On a fast pan, box every frame, not every other frame.** With the camera panning about 60 px a frame, the
+  midpoint of two hand-placed boxes lagged the plate, and the last character showed past the blur's leading edge.
+  Measure every frame through the fastest part, and widen the box on the side the plate is moving toward.
+- **Check the person's export, not only your render.** Look at the plate frames again in the NLE's export, and
+  check its frame count against the timeline: one export came out 31 frames short, most likely an export range
+  left set in the NLE.
 - **A smeared, shaking plate won't follow.** Template matching lost a motion-blurred plate within a frame. Place it
   by hand in every frame (measure the even frames, interpolate the odd ones) and feed the boxes straight in as exact
   anchors. Measure on exact frame numbers (`select=eq(n,K)`): seeking by time landed a frame off, and two boxes built
